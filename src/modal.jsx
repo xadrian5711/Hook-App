@@ -1,15 +1,20 @@
 import React from "react";
-import Button form "./Button";
+import { useToggle } from "./hookd";
 
-export function Modal () {
-    const [toggleModal, setToggleModal] = useState9false;
-    function handleToggleModal() {
-        setToggleModal(!toggleModal);
-    }
-    return (
-        <div>
-        <Button onClick ={handleToggleModal}>Toggle Modal</Button>
-        
+export function Modal() {
+  const [isOpen, toggleModal] = useToggle();
+
+  return (
+    <div style={{ border: "1px solid #ccc", padding: "1rem" }}>
+      <button onClick={toggleModal}>
+        {isOpen ? "Close Modal" : "Open Modal"}
+      </button>
+
+      {isOpen && (
+        <div className="modal-content">
+          <p>I am a toggleable modal!</p>
         </div>
-    )
+      )}
+    </div>
+  );
 }
