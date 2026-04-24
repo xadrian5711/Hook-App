@@ -1,7 +1,7 @@
 import { useToggle } from "./hookd";
 import "./App.css";
 
-function ToggleGreetings() {
+function ToggleGrettings() {
   const [isHello, handleToggle] = useToggle();
 
   return (
@@ -13,4 +13,4 @@ function ToggleGreetings() {
     </>
   );
 }
-export default ToggleGreetings;
+export default ToggleGrettings;

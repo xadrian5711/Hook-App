@@ -1,9 +1,5 @@
 import { useState } from "react";
 
-export function useCounter(initialValue = 0) {
-  const [count, setCount];
-}
-
 export function useToggle() {
   const [isOn, setIsOn] = useState(false);
   function handleToggle() {
@@ -12,8 +8,8 @@ export function useToggle() {
   return [isOn, handleToggle];
 }
 
-export function useCounter(initialValue) {
-  const [count, setCountValue] = useState((initialValue = 0));
+export function useCounter(initialValue = 0) {
+  const [count, setCountValue] = useState(initialValue);
 
   const increment = () => setCountValue(count + 1);
   const decrement = () => setCountValue(count - 1);
