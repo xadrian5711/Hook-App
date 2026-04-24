@@ -1,19 +1,16 @@
-import { useState } from 'react'
-import {useToggle} from "../hookd/hooks"
-import './App.css'
+import { useToggle } from "./hookd";
+import "./App.css";
 
 function ToggleGreetings() {
-  const [] = useState();
-  let toggle = true;
+  const [isHello, handleToggle] = useToggle();
 
-  function handleClick() {
-    console.log("hit the click");
-    toggle = !toggle;
-  }
   return (
     <>
-      <h1> {toggle ? "Hello" : "Goodbye"} Custom Hooks!</h1>
-      <button onClick={handleClick} >Toggle Greeting </button>
+      <div className="card">
+        <h1>{isHello ? "hello" : "goodbye"} custom hook here</h1>
+        <button onClick={handleToggle}>toggle greeting</button>
+      </div>
     </>
   );
 }
+export default ToggleGreetings;
