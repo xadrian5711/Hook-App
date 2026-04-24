@@ -1,20 +1,17 @@
 import { useState } from "react";
-export function toggle () {
-    const [toggle, setToggle] = useState (false);
-    function handleToggle () {
-        setToggle(!toggle);
-    }
-    return { toggle, handleToggle}
+export function useToggle() {
+  const [isOn, setIsOn] = useState(false);
+  function handleToggle() {
+    setIsOn(!isOn);
+  }
+  return [isOn, handleToggle];
 }
 
 export function useCounter() {
-    const [countValue, setCountValue] = useState(0);
-    
-    function increment () {
-        setCountValue{countValue + 1};
-    }
-    function decrement () {
-        setCountValue{countValue - 1};
-        
-    }
+  const [count, setCountValue] = useState(0);
+
+  const increment = () => setCountValue(count + 1);
+  const decrement = () => setCountValue(count - 1);
+
+  return { count, increment, decrement };
 }
